@@ -1,0 +1,466 @@
+.provider-manager {
+  color: var(--ai-provider-text, var(--text, #e4e7ef));
+  --provider-border: var(--ai-provider-border, var(--border, #303646));
+  --provider-panel: var(--ai-provider-panel, var(--panel, #171b24));
+  --provider-background: var(--ai-provider-background, var(--bg, #0d1017));
+  --provider-muted: var(--ai-provider-muted, var(--text3, #707a90));
+  --provider-secondary: var(--ai-provider-secondary, var(--text2, #98a1b6));
+  --provider-accent: var(--ai-provider-accent, var(--accent, #6d8cff));
+  --provider-danger: var(--ai-provider-danger, #f87171);
+  --provider-mono: var(--ai-provider-mono, var(--mono, ui-monospace, monospace));
+}
+
+.provider-manager .provider-card-header,
+.provider-manager .provider-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.provider-manager .provider-editor-kicker {
+  margin: 0 0 4px;
+  color: var(--provider-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.provider-manager .provider-editor-header h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.provider-manager .provider-toolbar,
+.provider-manager .provider-actions,
+.provider-manager .provider-editor-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.provider-manager .provider-toolbar {
+  justify-content: flex-end;
+  margin: 0 0 14px;
+}
+
+.provider-manager .button {
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid var(--provider-border);
+  border-radius: 6px;
+  background: var(--provider-panel);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.provider-manager .button:hover:not(:disabled) {
+  border-color: var(--provider-accent);
+}
+
+.provider-manager .button:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.provider-manager .button.primary {
+  border-color: var(--provider-accent);
+  background: var(--provider-accent);
+  color: #fff;
+}
+
+.provider-manager .button.danger {
+  color: var(--provider-danger);
+}
+
+.provider-manager .button.mini {
+  min-height: 30px;
+  padding: 4px 9px;
+  font-size: 11px;
+}
+
+.provider-manager .provider-notice {
+  margin: 14px 0;
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--provider-accent) 27%, transparent);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--provider-accent) 5%, transparent);
+  color: var(--provider-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.provider-manager .provider-notice.error {
+  border-color: color-mix(in srgb, var(--provider-danger) 27%, transparent);
+  color: var(--provider-danger);
+}
+
+.provider-manager .provider-card {
+  min-width: 0;
+  margin-top: 10px;
+  padding: 13px;
+  border: 1px solid var(--provider-border);
+  border-radius: 9px;
+  background: var(--provider-panel);
+  transition: border-color .15s, background .15s;
+}
+
+.provider-manager .provider-card.active {
+  border-color: color-mix(in srgb, var(--provider-accent) 67%, transparent);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--provider-accent) 7%, transparent), var(--provider-panel) 72%);
+}
+
+.provider-manager .provider-choice {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  flex-direction: row;
+  gap: 10px;
+  margin: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.provider-manager .provider-choice input[type="radio"],
+.provider-manager .provider-type-option input[type="radio"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--provider-accent);
+}
+
+.provider-manager .provider-choice > span,
+.provider-manager .provider-type-option > span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.provider-manager .provider-choice strong {
+  font-size: 12px;
+}
+
+.provider-manager .provider-choice small,
+.provider-manager .provider-runtime {
+  color: var(--provider-muted);
+  font-size: 10px;
+}
+
+.provider-manager .provider-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  color: var(--provider-secondary);
+  font-size: 11px;
+}
+
+.provider-manager .provider-field > span {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--provider-secondary);
+  font-size: 10px;
+}
+
+.provider-manager .provider-field > span small {
+  color: var(--provider-muted);
+  font-size: 9px;
+}
+
+.provider-manager .provider-field input,
+.provider-manager .provider-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--provider-border);
+  border-radius: 6px;
+  background: var(--provider-background);
+  color: inherit;
+  font: 12px var(--provider-mono);
+}
+
+.provider-manager .provider-field input:focus-visible,
+.provider-manager .provider-field select:focus-visible {
+  outline: 2px solid var(--provider-accent);
+  outline-offset: 1px;
+}
+
+.provider-manager .provider-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 8px;
+}
+
+.provider-manager .provider-list-heading h3 {
+  margin: 0;
+  font-size: 12px;
+}
+
+.provider-manager .provider-list-heading span,
+.provider-manager .provider-credential {
+  color: var(--provider-muted);
+  font-size: 10px;
+}
+
+.provider-manager .provider-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 20px 12px;
+  border: 1px dashed var(--provider-border);
+  border-radius: 9px;
+  color: var(--provider-secondary);
+  text-align: center;
+}
+
+.provider-manager .provider-empty strong {
+  color: inherit;
+  font-size: 12px;
+}
+
+.provider-manager .provider-empty span {
+  color: var(--provider-muted);
+  font-size: 11px;
+}
+
+.provider-manager .provider-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 2px 10px;
+}
+
+.provider-manager .provider-card-list .provider-card {
+  margin-top: 0;
+}
+
+.provider-manager .provider-actions {
+  justify-content: flex-end;
+}
+
+.provider-manager .provider-endpoint {
+  margin: 10px 0;
+  padding: 7px 8px;
+  border-radius: 5px;
+  background: var(--provider-background);
+  color: var(--provider-muted);
+  font: 10px/1.5 var(--provider-mono);
+  overflow-wrap: anywhere;
+}
+
+.provider-manager .provider-model-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.provider-manager .provider-credential {
+  padding-bottom: 9px;
+  white-space: nowrap;
+}
+
+.provider-manager .provider-runtime {
+  display: block;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+dialog.provider-manager.provider-editor-dialog[open] {
+  position: fixed;
+  inset: 0;
+  width: min(620px, calc(100vw - 32px));
+  max-width: 620px;
+  max-height: min(86dvh, 780px);
+  margin: auto;
+  padding: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--provider-border);
+  border-radius: 12px;
+  background: var(--provider-panel);
+  color: var(--provider-text, var(--text, #e4e7ef));
+  box-shadow: 0 20px 70px #0009;
+}
+
+dialog.provider-manager.provider-editor-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: #000b;
+}
+
+.provider-manager .provider-editor {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.provider-manager .provider-editor-header {
+  margin-bottom: 12px;
+}
+
+.provider-manager .provider-type-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.provider-manager .provider-type-picker legend {
+  margin-bottom: 7px;
+  color: var(--provider-secondary);
+  font-size: 11px;
+}
+
+.provider-manager .provider-type-option {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 8px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--provider-border);
+  border-radius: 7px;
+  background: var(--provider-panel);
+  cursor: pointer;
+}
+
+.provider-manager .provider-type-option.selected {
+  border-color: color-mix(in srgb, var(--provider-accent) 60%, transparent);
+  background: color-mix(in srgb, var(--provider-accent) 8%, transparent);
+}
+
+.provider-manager .provider-type-option strong {
+  font-size: 11px;
+}
+
+.provider-manager .provider-type-option small {
+  color: var(--provider-muted);
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.provider-manager .provider-editor-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.provider-manager .provider-field-wide {
+  grid-column: 1 / -1;
+}
+
+.provider-manager .provider-help {
+  margin: 10px 0 0;
+  color: var(--provider-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.provider-manager .provider-editor-actions {
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.provider-manager .lazycat-provider-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 13px;
+  border: 1px solid color-mix(in srgb, var(--provider-accent) 27%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--provider-accent) 5%, transparent);
+}
+
+.provider-manager .lazycat-provider-flow strong {
+  font-size: 12px;
+}
+
+.provider-manager .lazycat-provider-flow p {
+  max-width: 520px;
+  margin: 5px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .provider-manager .provider-toolbar {
+    width: 100%;
+  }
+
+  .provider-manager .provider-toolbar .button {
+    flex: 1;
+  }
+
+  .provider-manager .provider-editor-fields,
+  .provider-manager .provider-type-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .provider-manager .provider-type-option {
+    min-height: 44px;
+  }
+
+  .provider-manager .provider-card-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .provider-manager .provider-actions {
+    width: 100%;
+    padding-left: 27px;
+  }
+
+  .provider-manager .provider-model-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .provider-manager .provider-credential {
+    padding: 0;
+  }
+
+  .provider-manager .lazycat-provider-flow {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .provider-manager .provider-editor-actions .button,
+  .provider-manager .provider-actions .button,
+  .provider-manager .provider-editor-header .button {
+    min-height: 44px;
+  }
+
+  dialog.provider-manager.provider-editor-dialog[open] {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 16px;
+  }
+
+  .provider-manager .provider-field input,
+  .provider-manager .provider-field select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+
+@media (pointer: coarse) {
+  .provider-manager .provider-actions .button,
+  .provider-manager .provider-editor-header .button {
+    min-height: 44px;
+  }
+}
